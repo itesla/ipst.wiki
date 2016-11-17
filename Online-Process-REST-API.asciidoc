@@ -13,7 +13,7 @@ It is possible to specify query parameters to filter the results.
 The following parameters are available:
 
 *	name: retrieve only the processes with the specified name
-*	user:  retrieve only the processes started by the specified  user
+*	owner:  retrieve only the processes with the specified owner
 *	date:  retrieve only the processes with the specified date  in ISO format (YYYY-MM-DDThh:mm:ss.SSS±hh:mm)
 *	creationDate: retrieve only the processes with the specified creation date in ISO format (YYYY-MM-DDThh:mm:ss.SSS±hh:mm)
 *	basecase:  retrieve only the processes with the specified basecase 
