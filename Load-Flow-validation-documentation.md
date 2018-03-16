@@ -43,4 +43,5 @@ If side is TWO:
 downdeadband = rho(t+1)-rho(t)
 
 It is not checked if the voltage is increasing or decreasing with taps so that a single dead band is kept:
+
 deadband = max(updeadband, downdeadband)
