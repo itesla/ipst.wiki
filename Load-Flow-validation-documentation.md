@@ -26,7 +26,7 @@ With the current tap:
 
 U2/U1 = rho(t)
 
-With an adjacent tap:
+With the next tap, the new voltage U1n would be:
 
 U2/U1n = rho(t+1)
 
@@ -38,10 +38,19 @@ And finally (if side is ONE)
 
 updeadband = (U1-U1n)/U2 = 1/rho(t)-1/rho(t+1)
 
+The down variation can be similarly computed:
+
+downdeadband = (U1-U1n)/U2 = 1/rho(t)-1/rho(t-1)
+
 If side is TWO:
 
-downdeadband = rho(t+1)-rho(t)
+updeadband = rho(t)-rho(t-1)
+downdeadband = rho(t)-rho(t-1)
 
 It is not checked if the voltage is increasing or decreasing with taps so that a single dead band is kept:
 
-deadband = max(updeadband, downdeadband)
+deadband = max(|updeadband|, |downdeadband|)
+
+It is then checked that, except if extreme positions are reached,
+
+|mismatch| = | Vtarget - V2|/V2 <= deadband
