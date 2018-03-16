@@ -23,19 +23,24 @@ Ratio tap transformers have a tap with a finite discrete number of position that
 As a result, a state is a steady state only if the regulated value is within the dead band or if the tap position is at minimum or maximum. To check this assertion, an upper bound of the value is needed. It is not know how the dead band width is set. Usual load flow solvers simply consider a continuous tap that is rounded afterwards. As a result, one should compute an upper bound of the effect of the rounding. Under the usual situation where the low voltage (side one) is controlled, the maximum effect is expected if the high voltage is fixed (usually it decreases) and if the network connected to the low voltage is an antenna. Neglecting the transformer impedance, the equations are:
 
 With the current tap:
+
 U2/U1 = rho(t)
+
 With an adjacent tap:
+
 U2/U1n = rho(t+1)
+
 Therefore:
+
 U1-U1n = U2/rho(t)-U2/rho(t+1)
-And finally:
-deadband = (U1-U1n)/U2 = 1/rho(t)-1/rho(t+1)
 
-While
-mismatch = (U1-Utarget)/U2
+And finally (if side is ONE)
 
-And, |mismatch|<|deadband|
+updeadband = (U1-U1n)/U2 = 1/rho(t)-1/rho(t+1)
 
+If side is TWO:
 
+downdeadband = rho(t+1)-rho(t)
 
-
+It is not checked if the voltage is increasing or decreasing with taps so that a single dead band is kept:
+deadband = max(updeadband, downdeadband)
