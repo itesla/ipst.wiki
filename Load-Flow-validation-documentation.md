@@ -8,14 +8,14 @@ Overall, tests should never be too tight and leniency is preferred to tightness 
 
 All branches are converted into an universal branch:
 
-V1*exp(j*theta1)     rho1*exp(j*alpha1)             r+j*x              rho1*exp(j*alpha1)   V2*exp(j*theta2)
-    (P1,Q1)->      ____O/O__________________________-----__________________________O/O_____     <-(P2,Q2)
-                                        |           -----           |
-                              g1+j*b1  |_|                         |_| g2+j*b2
-                                        |                           |
-                                       _|_                         _|_
-                                        _                           _
-                                        .                           .
+    V1*exp(j*theta1)     rho1*exp(j*alpha1)             r+j*x              rho1*exp(j*alpha1)   V2*exp(j*theta2)
+        (P1,Q1)->      ____O/O__________________________-----__________________________O/O_____     <-(P2,Q2)
+                                            |           -----           |
+                                  g1+j*b1  |_|                         |_| g2+j*b2
+                                            |                           |
+                                           _|_                         _|_
+                                            _                           _
+                                            .                           .
 
 * Voltages:
  * (V1, theta1) and (V2, theta2): Magnitude (kV) and angle (°) of the voltage at the connection buses 1 and 2 respectively.
