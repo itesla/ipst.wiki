@@ -6,6 +6,35 @@ Overall, tests should never be too tight and leniency is preferred to tightness 
 
 # Branches
 
+All branches are converted into an universal branch:
+
+V1*exp(j*theta1)     rho1*exp(j*alpha1)             r+j*x              rho1*exp(j*alpha1)   V2*exp(j*theta2)
+    (P1,Q1)->      ____O/O__________________________-----__________________________O/O_____     <-(P2,Q2)
+                                        |           -----           |
+                              g1+j*b1  |_|                         |_| g2+j*b2
+                                        |                           |
+                                       _|_                         _|_
+                                        _                           _
+                                        .                           .
+
+* Voltages:
+ * (V1, theta1) and (V2, theta2): Magnitude (kV) and angle (°) of the voltage at the connection buses 1 and 2 respectively.
+* Characteristics:
+ * (P1,Q1) and (P2,Q2): Active power (MW) and reactive power (MVAr) injected in the branch on each side.
+ * (rho1, alpha1) and (rho2, theta2): Magnitude (no unit) and angle (°) of the ideal transformers on each side.
+ * (g1,b1) and (g2,b2): Complex shunt impedance (Ohm) on each side.
+ * (r,x): Complex serial impedance (Ohm).
+
+Thanks to Kirchhoff laws, estimations of powers are computed according to the voltages and the characteristics of the branch:
+   (P1calc, Q1calc, P2calc, Q2calc) = f(Voltages, Characteristics)
+
+The test of the branch is OK if max( |P1calc-P1|, |Q1calc-Q1|, |P2calc-Pé|, |Q2calc-Q2| ) <= threshold
+
+In the case of branches that are disconnected on one end (for example end 2), then P2=Q2=0
+As a result, it is possible to recompute (V2, theta2) which are usually not returned by power-flows and which are not stored in node-breaker iIDM format. Then, the same tests are done.
+
+In case of missing values (usually the powers P1, Q1, P2, Q2 which are not mandatory), the test is always OK if ok-missing-values=true and NOK else. In case the voltages are available but not the powers, the com.powsybl.loadflow.ResultsCompletionLoadFlow recomputes them using the validation equations (meaning that the branch validation tests will always be OK but it allows to perform the bus validation tests).
+
 # Generators
 
 # Loads
