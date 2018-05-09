@@ -18,12 +18,12 @@ All branches are converted into an universal branch:
                                             .                           .
 
 * Voltages:
- * (V1, theta1) and (V2, theta2): Magnitude (kV) and angle (°) of the voltage at the connection buses 1 and 2 respectively.
+    * (V1, theta1) and (V2, theta2): Magnitude (kV) and angle (°) of the voltage at the connection buses 1 and 2 respectively.
 * Characteristics:
- * (P1,Q1) and (P2,Q2): Active power (MW) and reactive power (MVAr) injected in the branch on each side.
- * (rho1, alpha1) and (rho2, theta2): Magnitude (no unit) and angle (°) of the ideal transformers on each side.
- * (g1,b1) and (g2,b2): Complex shunt impedance (Ohm) on each side.
- * (r,x): Complex serial impedance (Ohm).
+    * (P1,Q1) and (P2,Q2): Active power (MW) and reactive power (MVAr) injected in the branch on each side.
+    * (rho1, alpha1) and (rho2, theta2): Magnitude (no unit) and angle (°) of the ideal transformers on each side.
+    * (g1,b1) and (g2,b2): Complex shunt impedance (Ohm) on each side.
+    * (r,x): Complex serial impedance (Ohm).
 
 Thanks to Kirchhoff laws, estimations of powers are computed according to the voltages and the characteristics of the branch:
    (P1calc, Q1calc, P2calc, Q2calc) = f(Voltages, Characteristics)
