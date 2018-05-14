@@ -6,6 +6,17 @@ Overall, tests should never be too tight and leniency is preferred to tightness 
 
 There is a switch to test only the main component.
 
+# Buses
+
+The first law of Kirchhoff must be satisfied for every bus for active and reactive power:
+
+    | sum of P over branches + sum  active  injections | < threshold
+    | sum of Q over branches + sum reactive injections | < threshold
+
+If one value is missing, the test is OK.
+
+If only the voltages are given, com.powsybl.loadflow.ResultsCompletionLoadFlow can be used to compute the flows from the voltages in order to validate the rule.
+
 # Branches
 
 All branches are converted into an universal branch:
@@ -97,16 +108,17 @@ Static VAr Compensator behave like generators producing 0 active power except th
 * If the regulation mode is REACTIVE_POWER, it behaves like a generator without voltage regulation
 * If the regulation mode is VOLTAGE, it behaves like a generator with voltage regulation with the following bounds: `minQ = - bMax * V²` and `maxQ = - bMin * V²`
 
-# Buses
+# HVDC lines
 
-The first law of Kirchhoff must be satisfied for every bus for active and reactive power:
+To be done.
 
-    | sum of P over branches + sum  active  injections | < threshold
-    | sum of Q over branches + sum reactive injections | < threshold
+## VSC
 
-If one value is missing, the test is OK.
+VSC converter stations behave like generators with the additional constraints that the sum of active power on converter stations paired by a cable is equal to the losses on the converter stations plus the losses on the cable.
 
-If only the voltages are given, com.powsybl.loadflow.ResultsCompletionLoadFlow can be used to compute the flows from the voltages in order to validate the rule.
+## LCC
+
+To be done.
 
 # Ratio tap transformers
 
