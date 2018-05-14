@@ -130,7 +130,9 @@ We then assume the "deadband" of the regulation to be equal to the voltage incre
 
     downdeadband = max(V2(tap+1)-V2(tap), V2(tap-1)-V2(tap))
 
-Finally, we check that the voltage deviation `deviation = V2(tap) - targetV2` stays inside the deadband. If `deviation < 0`, we must have `deviation >= downdeadband`, otherwise we must have `deviation <= updeadband`.
+Finally, we check that the voltage deviation `deviation = V2(tap) - targetV2` stays inside the deadband.
+* If `deviation < 0`, meaning that the voltage is too low, it should be checked if the deviation would be smaller by increasing V2, i.e. the following condition should be satisfied: `|deviation| < downdeadband + threshold`
+* If `deviation > 0`, meaning that the voltage is too high, it should be checked if the deviation would be smaller by decreasing V2, i.e. the following condition should be satisfied: `deviation < updeadband  + threshold`
 
 The test is done only if the regulated voltage is on one end of the transformer and it always returns OK if the controlled voltage is remote.
 
