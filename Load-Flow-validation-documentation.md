@@ -85,8 +85,21 @@ A shunt is expected not to generate or absorb active power:
 
 A shunt is expected to generate reactive power according to the number of actived section and to the susceptance per section:
 
-    | Q + B * #section * V² | < threshold
+    | Q + B * #sections * V² | < threshold
 
+# Static VAr Compensator
+
+Static VAr Compensator behave like generators producing 0 active power except that their reactive bounds are expressed in susceptance, so that they are voltage dependent.
+
+    targetP = 0 MW
+
+* If the regulation mode is OFF, then `targetQ = 0 MW`
+* If the regulation mode is REACTIVE_POWER, it behaves like a generator without voltage regulation
+* If the regulation mode is VOLTAGE, it behaves like a generator with voltage regulation with the following bounds:
+
+    minQ = - bMin * V²
+    maxQ = - bMax * V²
+   
 # Buses
 
 The first law of Kirchhoff must be satisfied for every bus.
