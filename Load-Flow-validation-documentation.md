@@ -2,7 +2,7 @@
 
 The load-flow validation aims at ensuring the consistency of load-flow results with respect to a set of rules that describes what is a "correct" load-flow result. On the most abstract level, a load-flow result is "correct" if it describes a feasible steady-state of a power system given its physics and its logics. More practically, generations of practionners have set quasi-standard ways to describe them that allows to define precise rules.
 
-Overall, tests should never be too tight and leniency is preferred to tightness in case approximations are needed.
+Overall, tests should never be too tight and leniency is preferred to tightness in case approximations are needed or in case expectations are unclear (typically when the input data is inconsistent).
 
 There is a switch to test only the main component.
 
