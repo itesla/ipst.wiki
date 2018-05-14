@@ -40,13 +40,17 @@ In the case of branches that are disconnected on one end (for example end 2), th
 
 In case of missing results (usually the powers P1, Q1, P2, Q2 which are not mandatory), the test is always OK if ok-missing-values=true and NOK if false. In case the voltages are available but not the powers, the com.powsybl.loadflow.ResultsCompletionLoadFlow recomputes them using the validation equations (meaning that the branch validation tests will always be OK but it allows to perform the bus validation tests).
 
+# Three-winding transformers
+
+To be implemented, based on a conversion into 3 two-winding transformers.
+
 # Generators
 
 ## Active power
 
 As there is no standard way to balance generation and consumption in power flow, the validation assumes that the power-flow results are balanced, meaning that, for all generators including those of the slack node:
 
-    Active Power Set Point (targetP) = Active power (P)
+    |Active Power Set Point (targetP) - Active power (P)| < threshold
 
 ## Voltage and reactive power
 
@@ -54,7 +58,7 @@ As there is no standard way to balance generation and consumption in power flow,
 
 If the voltage regulation is deactivated, it is expected that:
 
-    Reactive Power Set Point (targetQ) = Reactive power (Q)
+    |Reactive Power Set Point (targetQ) - Reactive power (Q)| < threshold
 
 ### Voltage regulation activated
 
@@ -71,7 +75,17 @@ There are a few tricks to handle special cases:
 
 # Loads
 
+To be implemented, with tests similar to generators with voltage regulation.
+
 # Shunts
+
+A shunt is expected not to generate or absorb active power:
+
+    | P | < threshold
+
+A shunt is expected to generate reactive power according to the number of actived section and to the susceptance per section:
+
+    | Q + B * #section * V² | < threshold
 
 # Buses
 
