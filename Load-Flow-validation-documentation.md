@@ -99,7 +99,12 @@ Static VAr Compensator behave like generators producing 0 active power except th
 
 # Buses
 
-The first law of Kirchhoff must be satisfied for every bus.
+The first law of Kirchhoff must be satisfied for every bus for active and reactive power
+
+    | sum of P over branches + sum active injections | < threshold
+    | sum of Q over branches + sum active injections | < threshold
+
+If one value is missing, the test is OK.
 
 # Ratio tap transformers
 
