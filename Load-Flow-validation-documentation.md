@@ -97,9 +97,9 @@ Static VAr Compensator behave like generators producing 0 active power except th
 * If the regulation mode is REACTIVE_POWER, it behaves like a generator without voltage regulation
 * If the regulation mode is VOLTAGE, it behaves like a generator with voltage regulation with the following bounds:
 
-    minQ = - bMin * V^2
-    maxQ = - bMax * V^2
-   
+    minQ = - bMax * V^2
+    maxQ = - bMin * V^2
+
 # Buses
 
 The first law of Kirchhoff must be satisfied for every bus.
