@@ -97,6 +97,7 @@ Static VAr Compensator behave like generators producing 0 active power except th
 * If the regulation mode is REACTIVE_POWER, it behaves like a generator without voltage regulation
 * If the regulation mode is VOLTAGE, it behaves like a generator with voltage regulation with the following bounds:
 
+
     |v-targetV|<= threshold and minQ <= Q <= maxQ
      v-targetV < -threshold and |Q-maxQ| <= threshold
      targetV-V <  threshold and |Q-minQ| <= threshold
