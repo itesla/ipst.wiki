@@ -101,8 +101,8 @@ Static VAr Compensator behave like generators producing 0 active power except th
 
 The first law of Kirchhoff must be satisfied for every bus for active and reactive power
 
-    | sum of P over branches + sum active injections | < threshold
-    | sum of Q over branches + sum active injections | < threshold
+    | sum of P over branches + sum  active  injections | < threshold
+    | sum of Q over branches + sum reactive injections | < threshold
 
 If one value is missing, the test is OK.
 
