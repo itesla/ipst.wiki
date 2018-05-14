@@ -4,6 +4,8 @@ The load-flow validation aims at ensuring the consistency of load-flow results w
 
 Overall, tests should never be too tight and leniency is preferred to tightness in case approximations are needed.
 
+There is a switch to test only the main component.
+
 # Branches
 
 All branches are converted into an universal branch:
@@ -39,6 +41,33 @@ In the case of branches that are disconnected on one end (for example end 2), th
 In case of missing results (usually the powers P1, Q1, P2, Q2 which are not mandatory), the test is always OK if ok-missing-values=true and NOK if false. In case the voltages are available but not the powers, the com.powsybl.loadflow.ResultsCompletionLoadFlow recomputes them using the validation equations (meaning that the branch validation tests will always be OK but it allows to perform the bus validation tests).
 
 # Generators
+
+## Active power
+
+As there is no standard way to balance generation and consumption in power flow, the validation assumes that the power-flow results are balanced, meaning that, for all generators including those of the slack node:
+
+    Active Power Set Point (targetP) = Active power (P)
+
+## Voltage and reactive power
+
+### Voltage regulation deactivated
+
+If the voltage regulation is deactivated, it is expected that:
+
+    Reactive Power Set Point (targetQ) = Reactive power (Q)
+
+### Voltage regulation activated
+
+If the voltage regulation is activated, the generator is modelled as a PV/PQ node: the voltage target should be reached except if reactive bounds are hit (PV mode). If the reactive bounds are hit, the reactive power should be equal to a limit. Mathematically speaking, one of the following 3 conditions should be met:
+
+    |v-targetV|<= threshold and minQ <= Q <= maxQ
+     v-targetV < -threshold and |Q-maxQ| <= threshold
+     targetV-V <  threshold and |Q-minQ| <= threshold
+
+There are a few tricks to handle special cases:
+- if minQ>maxQ, then the values are switched to recover a meaningfull interval if noRequirementIfReactiveBoundInversion=false
+- in case of a missing value, the corresponding test is OK
+- minQ and maxQ are function of P. If targetP is outside [minP, maxP], no test is done.
 
 # Loads
 
