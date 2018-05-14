@@ -112,23 +112,25 @@ If only the voltages are given, com.powsybl.loadflow.ResultsCompletionLoadFlow c
 
 Ratio tap transformers have a tap with a finite discrete number of position that allows to change its characteristics, especially the transformer ratio. Let assume that the logic is based on dead band: if the deviation between the measurement and the set point is higher than the dead band width, the tap position is increased or decreased of one unit.
 
-As a result, a state is a steady state only if the regulated value is within the dead band or if the tap position is at minimum or maximum. To check this assertion, an upper bound of the value is needed. It is not know how the dead band width is set. Usual load flow solvers simply consider a continuous tap that is rounded afterwards. As a result, one should compute an upper bound of the effect of the rounding. Under the usual situation where the low voltage (side one) is controlled, the maximum effect is expected if the high voltage is fixed (usually it decreases) and if the network connected to the low voltage is an antenna. Neglecting the transformer impedance, the equations are:
+As a result, a state is a steady state only if the regulated value is within the dead band or if the tap position is at minimum or maximum. To check this assertion, an upper bound of the dead-band value is needed. Generally, the value of the dead-band is not know available in data models. Usual load flow solvers simply consider a continuous tap that is rounded afterwards. As a result, one should compute an upper bound of the effect of the rounding. Under the usual situation where the low voltage (side one) is controlled, the maximum effect is expected if the high voltage is fixed (usually it decreases) and if the network connected to the low voltage is an antenna. If the transformer is perfect, the equations are:
 
-With the current tap t, and if regulated side is side TWO:
+With the current tap `tap`, and if regulated side is side TWO:
 
-U2(t) = rho(t)*U1
+    V2(tap) = rho(t)*V1
 
 With the next tap, the new voltage would be:
 
-U2(t+1) = rho(t+1)*U1 = rho(t+1)/rho(t)*U2(t)
+    V2(tap+1) = rho(tap+1)*V1 = rho(tap+1)/rho(tap)*V2(t)
 
-We can therefore compute approximately the voltage increments corresponding to tap+1 and tap-1.
+We can therefore compute approximately the voltage increments corresponding to `tap+1` and `tap-1`.
 
-We then assume the "deadband" of the regulation to be equal to the voltage increase/decrease that can be performed with taps t+1 and t-1:
+We then assume the "deadband" of the regulation to be equal to the voltage increase/decrease that can be performed with taps `tap+1` and `tap-1`:
 
-updeadband = -possibleDecrease = -min(U2(t+1)-U2(t), U2(t-1)-U2(t))
+    updeadband = -min(V2(tap+1)-V2(tap), V2(tap-1)-V2(tap))
 
-downdeadband = possibleIncrease = max(U2(t+1)-U2(t), U2(t-1)-U2(t))
+    downdeadband = max(V2(tap+1)-V2(tap), V2(tap-1)-V2(tap))
 
-Finally, we check that the voltage deviation (U2(t) - targetU2) stays inside the deadband. If deviation < 0, we must have |deviation| <= downdeadband, otherwise we must have |deviation| <= updeadband.
+Finally, we check that the voltage deviation `deviation = V2(tap) - targetV2` stays inside the deadband. If `deviation < 0`, we must have `deviation >= downdeadband`, otherwise we must have `deviation <= updeadband`.
+
+The test is done only if the regulated voltage is on one end of the transformer and it always returns OK if the controlled voltage is remote.
 
