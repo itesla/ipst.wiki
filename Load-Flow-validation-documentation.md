@@ -4,6 +4,8 @@ The load-flow validation aims at ensuring the consistency of load-flow results w
 
 Overall, tests should never be too tight and leniency is preferred to tightness in case approximations are needed or in case expectations are unclear (typically when the input data is inconsistent). For example, there is a switch to test only the main component because it is not clear what to expect from load flow results on small connected components.
 
+This documentation explains the tests done. The documentation of the load-flow validation command, including all its parameters can be found [here](https://github.com/powsybl/powsybl-core/tree/master/loadflow/loadflow-validation).
+
 # Buses
 
 The first law of Kirchhoff must be satisfied for every bus for active and reactive power:
