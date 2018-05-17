@@ -1,8 +1,10 @@
 # Goal of the load-flow validation
 
-The load-flow validation aims at ensuring the consistency of load-flow results with respect to a set of rules that describes what is a "correct" load-flow result. On the most abstract level, a load-flow result is "correct" if it describes a feasible steady-state of a power system given its physics and its logics. More practically, generations of practionners have set quasi-standard ways to describe them that allows to define precise rules.
+The load-flow validation aims at ensuring the consistency of load-flow results with respect to a set of rules that describes what is a "correct" load-flow result. On the most abstract level, a load-flow result is "correct" if it describes a feasible steady-state of a power system given its physics and its logics. More practically, generations of practitioners have set quasi-standard ways to describe them that allows to define precise rules.
 
 Overall, tests should never be too tight and leniency is preferred to tightness in case approximations are needed or in case expectations are unclear (typically when the input data is inconsistent). For example, there is a switch to test only the main component because it is not clear what to expect from load flow results on small connected components.
+
+Another important global setting is the ok-missing-values parameter, which determines which is OK to have missing values or NaN. Normally, it should be set to false but it may be useful in cases the power flow results are incomplete.
 
 This documentation explains the tests done. The documentation of the load-flow validation command, including all its parameters can be found [here](https://github.com/powsybl/powsybl-core/tree/master/loadflow/loadflow-validation).
 
@@ -45,7 +47,7 @@ Thanks to Kirchhoff laws, estimations of powers are computed according to the vo
 
 The test of the branch is OK if:
 
-    max( |P1calc-P1|, |Q1calc-Q1|, |P2calc-Pé|, |Q2calc-Q2| ) <= threshold
+    max( |P1calc-P1|, |Q1calc-Q1|, |P2calc-P2|, |Q2calc-Q2| ) <= threshold
 
 In the case of branches that are disconnected on one end (for example end 2), then `P2=Q2=0`. As a result, it is possible to recompute (V2, theta2) which are usually not returned by power-flows and which are not stored in node-breaker iIDM format. Then, the same tests are done.
 
